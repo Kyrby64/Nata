@@ -1,0 +1,116 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-blush: var(--blush);
+  --color-rose: var(--rose);
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --font-serif: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --shadow-soft: 0 20px 60px -20px color-mix(in oklab, var(--rose) 40%, transparent);
+  --shadow-elegant: 0 30px 80px -30px color-mix(in oklab, var(--gold) 45%, transparent);
+  --gradient-cream: linear-gradient(180deg, oklch(0.985 0.008 300) 0%, oklch(0.95 0.04 310) 100%);
+  --gradient-blush: linear-gradient(135deg, oklch(0.93 0.05 310) 0%, oklch(0.88 0.08 300) 100%);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.98 0.012 305);
+  --foreground: oklch(0.25 0.06 300);
+  --card: oklch(0.99 0.008 305);
+  --card-foreground: oklch(0.25 0.06 300);
+  --popover: oklch(0.99 0.008 305);
+  --popover-foreground: oklch(0.25 0.06 300);
+  --primary: oklch(0.5 0.18 300);
+  --primary-foreground: oklch(0.99 0.008 305);
+  --secondary: oklch(0.93 0.04 305);
+  --secondary-foreground: oklch(0.32 0.1 300);
+  --muted: oklch(0.95 0.025 305);
+  --muted-foreground: oklch(0.5 0.06 300);
+  --accent: oklch(0.9 0.07 310);
+  --accent-foreground: oklch(0.32 0.1 300);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.008 305);
+  --border: oklch(0.88 0.04 305);
+  --input: oklch(0.88 0.04 305);
+  --ring: oklch(0.65 0.15 300);
+  --blush: oklch(0.9 0.07 310);
+  --rose: oklch(0.62 0.18 305);
+  --sage: oklch(0.85 0.05 280);
+  --gold: oklch(0.78 0.14 320);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--gradient-cream);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-serif { font-family: var(--font-serif); }
+  .font-sans { font-family: var(--font-sans); }
+  .text-balance { text-wrap: balance; }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .bg-gradient-cream { background: var(--gradient-cream); }
+  .bg-gradient-blush { background: var(--gradient-blush); }
+}
+
+@layer components {
+  .input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border, 0 0% 90%));
+    background-color: var(--background);
+    color: var(--foreground);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
+  }
+}
